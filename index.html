@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark"}catch(e){}</script>
 <title>Muazul Islam · Software Engineer</title>
-<meta name="description" content="Muazul Islam is a software engineer building the real-time recommendation and retail-media systems that live retail storefronts depend on: .NET microservices, Kafka, Redis and React at 20M requests a day.">
+<meta name="description" content="Muazul Islam is a software engineer building the real-time recommendation and retail-media systems that live retail storefronts depend on (.NET, Kafka, Redis, React at 20M requests a day), and the creator of TokenWise, a cost-aware LLM gateway with semantic caching and code RAG.">
 <meta name="author" content="Muazul Islam">
 <link rel="canonical" href="https://muaz-32.github.io/">
 <meta property="og:type" content="profile">
@@ -183,6 +183,32 @@ main{padding:36px 0 64px;min-width:0}
 .lessons strong{color:var(--ink);font-weight:600}
 .lessons-title{font:500 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:40px}
 
+/* featured project: tokenwise */
+.prose code,.lessons code{font:400 .84em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:1px 6px;border-radius:5px;background:var(--panel-2);color:var(--ink)}
+.demo{margin:32px 0 0}
+.demo-frame{position:relative;border:1px solid var(--line-2);border-radius:14px;overflow:hidden;background:var(--panel);box-shadow:0 1px 2px #0000000a,0 12px 32px -12px #0000001f}
+.demo-bar{display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;background:var(--panel-2);border-bottom:1px solid var(--line)}
+.demo-bar span:not(.demo-url){width:10px;height:10px;border-radius:50%;background:var(--line-2)}
+.demo-url{margin-left:12px;font:400 12px/1 var(--sans);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.demo-frame img{width:100%;height:auto;aspect-ratio:1000/703;object-fit:cover;background:#fff}
+.demo-toggle{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px 0 11px;border-radius:999px;border:0;background:color-mix(in srgb,#141413 78%,transparent);color:#faf9f5;font:500 13px/1 var(--sans);cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.demo-toggle:hover{background:#141413}
+.demo-toggle svg{width:14px;height:14px}
+.demo-toggle:not([data-playing]) .pause,.demo-toggle[data-playing] .play{display:none}
+@media (max-width:520px){.demo-toggle{width:32px;height:32px;padding:0;justify-content:center;right:8px;bottom:8px}.demo-toggle .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+.demo figcaption{margin-top:12px;font:400 14px/1.6 var(--sans);color:var(--muted);max-width:72ch}
+.tw-actions{margin-top:22px;align-items:center}
+.hint{font:400 13px/1.4 var(--sans);color:var(--muted);flex-basis:100%}
+.tw-metrics{margin-top:16px}
+.tw-metrics dd{font-size:32px}
+.flow{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;counter-reset:f}
+.flow li{position:relative;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);counter-increment:f}
+.flow b{display:flex;align-items:baseline;gap:8px;font:500 14px/1.3 var(--sans);color:var(--ink)}
+.flow b::before{content:counter(f);font:500 11px/1 var(--sans);color:var(--accent);font-variant-numeric:tabular-nums}
+.flow span{display:block;margin-top:4px;font:400 13px/1.4 var(--sans);color:var(--muted)}
+@media (max-width:760px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#tokenwise .lessons-title{margin-top:36px}
+
 /* experience */
 .roles{list-style:none;margin:0;padding:0}
 .role{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 28px;padding:30px 0;border-top:1px solid var(--line)}
@@ -310,6 +336,8 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding-top:22px;font:40
   <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
   <symbol id="i-brief" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18"/></g></symbol>
   <symbol id="i-merge" viewBox="0 0 16 16"><path fill="currentColor" d="M5.45 5.15A2.25 2.25 0 1 0 4 5.43v5.14a2.25 2.25 0 1 0 1.5 0V7.9c.85.94 2.05 1.6 3.4 1.82a2.25 2.25 0 1 0 .03-1.51A4.5 4.5 0 0 1 5.45 5.15ZM4.75 3.5a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Zm0 9a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5Zm6.5-3.75a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5Z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><g fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></g></symbol>
   <symbol id="i-store" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5V19a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19V9.5"/><path d="M3 9.5 4.6 4h14.8L21 9.5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z"/><path d="M10 20.5v-5h4v5"/></g></symbol>
   <symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></g></symbol>
   <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M13 2.5 4.5 13.5H12l-1 8 8.5-11H12l1-8Z"/></symbol>
@@ -344,6 +372,7 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding-top:22px;font:40
       <ol>
         <li><a href="#about">About</a></li>
         <li><a href="#retail-media">Retail media at scale</a></li>
+        <li><a href="#tokenwise">TokenWise · LLM gateway</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#work">Selected work</a></li>
         <li><a href="#open-source">Open source</a></li>
@@ -379,7 +408,7 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding-top:22px;font:40
       <div class="prose lead">
         <p>I'm a software engineer at <strong>Inument Solutions</strong>, working on the recommendation and retail-media platform of <a class="link" href="https://particularaudience.com" target="_blank" rel="noopener">Particular Audience</a>. The platform powers search, personalisation and sponsored placements on live retailer storefronts.</p>
         <p>It's a system with no quiet hours. Every shopper's page waits on it, retailers count on it for ad revenue, and brands pay for what it serves. So I care about the unglamorous parts: <strong>latency budgets, cache behaviour, correct data</strong>, and knowing quickly when production looks wrong.</p>
-        <p>Before this, I built the inventory platform for a hospital management system at BinduLogic. Outside work I build data-heavy projects, such as an <a class="link" href="#work">open audit of 66M+ Black Friday prices</a>, and contribute to open source in Go and TypeScript. I graduated in Software Engineering from IUT with a 3.84 CGPA.</p>
+        <p>Before this, I built the inventory platform for a hospital management system at BinduLogic. Outside work I build AI and data-heavy systems: <a class="link" href="#tokenwise">TokenWise</a>, a cost-aware LLM gateway with semantic caching and code RAG, and an <a class="link" href="#work">open audit of 66M+ Black Friday prices</a>. I also contribute to open source in Go and TypeScript. I graduated in Software Engineering from IUT with a 3.84 CGPA.</p>
       </div>
       <div class="highlights reveal" role="list">
         <div class="hl" role="listitem"><b>20M</b><span>requests a day on the recommender I work on</span></div>
@@ -438,6 +467,69 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding-top:22px;font:40
         <li><p><strong>Correctness has a price tag.</strong> On a live storefront, wrong data means the wrong products promoted and paid for. Checks belong before the data goes live, not after.</p></li>
         <li><p><strong>Shipping includes production.</strong> The job isn't done at merge. It covers monitoring, client follow-ups, and the retrospective when something breaks.</p></li>
       </ol>
+    </section>
+
+    <!-- TOKENWISE -->
+    <section class="sec" id="tokenwise" tabindex="-1" aria-labelledby="h-tw">
+      <div class="sec-head">
+        <p class="kicker">Featured project</p>
+        <h2 id="h-tw">TokenWise: a cost-aware LLM gateway with code RAG.</h2>
+      </div>
+      <div class="prose">
+        <p>TokenWise sits in front of several LLMs and makes every request <strong>as cheap as it can without losing quality</strong>. It answers paraphrased questions from a semantic cache for $0, sends each prompt to the cheapest model tier likely to handle it, and answers questions about any GitHub repo with <code>file:line</code> citations. Every answer streams with a live trace of how it was handled and what it cost.</p>
+        <p>It's the same instinct as my day job (caching, latency and cost on the request path), applied to LLMs. And every design choice was settled by an eval rather than by guesswork.</p>
+      </div>
+
+      <figure class="demo reveal">
+        <div class="demo-frame">
+          <div class="demo-bar" aria-hidden="true"><span></span><span></span><span></span><span class="demo-url">tokenwise-a6nh.onrender.com</span></div>
+          <img id="tw-demo" src="assets/tokenwise-poster.webp" data-gif="assets/tokenwise-demo.gif" data-poster="assets/tokenwise-poster.webp" width="1000" height="703" loading="lazy" decoding="async" alt="TokenWise demo: a question about nanoGPT streams with its pipeline trace, a reworded follow-up is served from the semantic cache for $0, then the savings dashboard.">
+          <button class="demo-toggle" type="button" hidden>
+            <svg class="i play" aria-hidden="true"><use href="#i-play"/></svg><svg class="i pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="lbl">Play demo</span>
+          </button>
+        </div>
+        <figcaption>A nanoGPT question streams with its pipeline trace. A reworded follow-up is then served from the semantic cache for $0, followed by the savings dashboard. <a class="link" href="assets/tokenwise-demo.gif" target="_blank" rel="noopener">Open the GIF</a></figcaption>
+      </figure>
+
+      <div class="actions tw-actions">
+        <a class="btn btn-primary" href="https://tokenwise-a6nh.onrender.com" target="_blank" rel="noopener">Try the live demo<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn" href="https://github.com/muaz-32/tokenwise" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>Source &amp; evals</a>
+        <span class="hint">Free tier: the first visit after 15 idle minutes takes about a minute to wake up.</span>
+      </div>
+
+      <p class="lessons-title">Results, reproducible from the repo's evals</p>
+      <dl class="metrics tw-metrics reveal">
+        <div><dt>router accuracy on held-out prompts</dt><dd>83.3%</dd></div>
+        <div><dt>cheaper than always using the large tier</dt><dd>44%</dd></div>
+        <div><dt>cache precision with the guard (67% without)</dt><dd>100%</dd></div>
+        <div><dt>retrieval MRR (BM25 alone: 0.745)</dt><dd>0.921</dd></div>
+      </dl>
+
+      <p class="lessons-title">How a request flows</p>
+      <ol class="flow reveal">
+        <li><b>Guard</b><span>rate limits &amp; daily budget</span></li>
+        <li><b>Embed</b><span>local ONNX, $0</span></li>
+        <li><b>Cache</b><span>cosine + lexical guard</span></li>
+        <li><b>Retrieve</b><span>dense, + BM25 for identifiers</span></li>
+        <li><b>Compress</b><span>30% fewer input tokens</span></li>
+        <li><b>Route</b><span>kNN + features, &lt;1 ms</span></li>
+        <li><b>Stream</b><span>SSE, mid-answer fallback</span></li>
+        <li><b>Account</b><span>savings vs frontier baseline</span></li>
+      </ol>
+
+      <p class="lessons-title">What the evals changed</p>
+      <ol class="lessons reveal">
+        <li><p><strong>Embeddings alone can't make a safe cache.</strong> "Convert a string to an int" and "convert an int to a string" score 0.991 cosine, higher than the median true paraphrase (0.942). I added a cheap lexical guard that vetoes a match when numbers, negation, opposite verbs, word order or named entities differ. With it, a <em>lower</em> threshold became safe, so more traffic is served from cache.</p></li>
+        <li><p><strong>Textbook hybrid search lost to plain embeddings.</strong> Equal-weight BM25 + dense fusion ranked worse on plain-English questions (MRR 0.904 vs 0.921). Now BM25 only joins the fusion when the question names a code identifier.</p></li>
+        <li><p><strong>Rerankers didn't pay for themselves.</strong> Three cross-encoder rerankers all ranked worse (MRR 0.77–0.83) and added 0.5–0.7 s per question, so none shipped.</p></li>
+      </ol>
+
+      <dl class="stackline reveal">
+        <dt>Engineering</dt>
+        <dd>Runs entirely on free tiers (Groq, local embeddings) but prices every request at paid list rates, so the savings dashboard reflects a real bill. One Docker image fits in 512 MB of RAM (344 MB peak). It has 48 offline tests in CI, and on 429/5xx errors it falls back to another model, even mid-answer.</dd>
+        <dt>Built with</dt>
+        <dd>Python, FastAPI, Server-Sent Events, fastembed (ONNX BGE-small), NumPy, BM25, SQLite, Groq · Gemini · Anthropic SDK, Docker, Render, GitHub Actions, vanilla JS + Chart.js</dd>
+      </dl>
     </section>
 
     <!-- EXPERIENCE -->
@@ -584,7 +676,8 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding-top:22px;font:40
       </div>
       <dl class="dl reveal">
         <div><dt>Languages</dt><dd>C#, TypeScript, JavaScript, Python, Go, Java, SQL, C++</dd></div>
-        <div><dt>Backend</dt><dd>.NET microservices, Node.js (Express, NestJS), Django + Celery, Spring, REST API design</dd></div>
+        <div><dt>Backend</dt><dd>.NET microservices, Node.js (Express, NestJS), Python (FastAPI, Django + Celery), Spring, REST APIs, Server-Sent Events</dd></div>
+        <div><dt>AI &amp; LLM systems</dt><dd>RAG (dense + BM25 hybrid, code-aware chunking), semantic caching, model routing, offline evals, streaming, Anthropic / Gemini / Groq APIs, AI coding agents</dd></div>
         <div><dt>Data &amp; streaming</dt><dd>PostgreSQL, SQL Server, TimescaleDB, Redis, Kafka, MongoDB, DuckDB / Parquet, Prisma, EF Core</dd></div>
         <div><dt>Frontend</dt><dd>React, MobX, Redux / RTK Query, Ant Design, shadcn/ui, design systems</dd></div>
         <div><dt>Cloud &amp; ops</dt><dd>AWS (ECS, EC2, SQS, SES, S3, MSK, Athena, CloudWatch, Route 53), Docker, CircleCI, GitHub Actions</dd></div>
@@ -669,6 +762,24 @@ if (native) {
     for (const e of entries) if (e.isIntersecting) setCurrent(links.find((l) => l.hash === '#' + e.target.id) ?? null);
   }, { rootMargin: '-45% 0px -50% 0px' });
   document.querySelectorAll('main section[id]').forEach((s) => io.observe(s));
+}
+
+// --- TokenWise demo: autoplay the GIF in view unless reduced motion; pause/play control ---
+const demo = document.getElementById('tw-demo');
+const toggle = document.querySelector('.demo-toggle');
+if (demo && toggle) {
+  const lbl = toggle.querySelector('.lbl');
+  const set = (play) => {
+    demo.src = play ? demo.dataset.gif : demo.dataset.poster;
+    toggle.toggleAttribute('data-playing', play);
+    lbl.textContent = play ? 'Pause demo' : 'Play demo';
+  };
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => set(!toggle.hasAttribute('data-playing')));
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { set(true); io.disconnect(); } }, { rootMargin: '200px 0px' });
+    io.observe(demo);
+  }
 }
 
 document.getElementById('year').textContent = new Date().getFullYear();
