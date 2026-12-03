@@ -197,6 +197,10 @@ main{padding:36px 0 64px;min-width:0}
 .demo-toggle:not([data-playing]) .pause,.demo-toggle[data-playing] .play{display:none}
 @media (max-width:520px){.demo-toggle{width:32px;height:32px;padding:0;justify-content:center;right:8px;bottom:8px}.demo-toggle .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 .demo figcaption{margin-top:12px;font:400 14px/1.6 var(--sans);color:var(--muted);max-width:72ch}
+.bf-demo{margin:24px 0 4px}
+.bf-demo .demo-frame{box-shadow:none}
+.prereg{margin-top:22px;padding:14px 16px;border-radius:12px;background:var(--accent-soft);font-size:16px;line-height:1.6}
+.prereg strong{color:var(--ink);font-weight:600}
 .tw-actions{margin-top:22px;align-items:center}
 .hint{font:400 13px/1.4 var(--sans);color:var(--muted);flex-basis:100%}
 .tw-metrics{margin-top:16px}
@@ -483,7 +487,7 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding-top:22px;font:40
       <figure class="demo reveal">
         <div class="demo-frame">
           <div class="demo-bar" aria-hidden="true"><span></span><span></span><span></span><span class="demo-url">tokenwise-a6nh.onrender.com</span></div>
-          <img id="tw-demo" src="assets/tokenwise-poster.webp" data-gif="assets/tokenwise-demo.gif" data-poster="assets/tokenwise-poster.webp" width="1000" height="703" loading="lazy" decoding="async" alt="TokenWise demo: a question about nanoGPT streams with its pipeline trace, a reworded follow-up is served from the semantic cache for $0, then the savings dashboard.">
+          <img id="tw-demo" src="assets/tokenwise-poster.webp" data-anim="assets/tokenwise-demo.gif" data-poster="assets/tokenwise-poster.webp" width="1000" height="703" loading="lazy" decoding="async" alt="TokenWise demo: a question about nanoGPT streams with its pipeline trace, a reworded follow-up is served from the semantic cache for $0, then the savings dashboard.">
           <button class="demo-toggle" type="button" hidden>
             <svg class="i play" aria-hidden="true"><use href="#i-play"/></svg><svg class="i pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="lbl">Play demo</span>
           </button>
@@ -595,6 +599,18 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding-top:22px;font:40
         <p class="eyebrow"><span>Case study</span><span aria-hidden="true">·</span><span>Open source</span><span aria-hidden="true">·</span><span class="live"><span class="dot" aria-hidden="true"></span>Live</span></p>
         <h3 id="h-bf">Are Black Friday discounts real? An open price audit.</h3>
         <p class="lead">Under the EU's 30-day rule, a "was" price has to be the lowest price charged in the 30 days before a discount. I built a zero-cost system that snapshots public store prices every 6 hours and checks those claims against the prices stores actually charged.</p>
+
+        <figure class="demo bf-demo">
+          <div class="demo-frame">
+            <div class="demo-bar" aria-hidden="true"><span></span><span></span><span></span><span class="demo-url">muaz-32.github.io/black-friday-price-audit</span></div>
+            <img src="assets/black-friday-poster.webp" data-anim="assets/black-friday-demo.webp" data-poster="assets/black-friday-poster.webp" width="960" height="600" loading="lazy" decoding="async" alt="Black Friday price audit dashboard: headline numbers for 44,000+ stores and 66M+ prices, price changes over time, how much of each store is on sale, a sortable store table and per-product price histories.">
+            <button class="demo-toggle" type="button" hidden>
+              <svg class="i play" aria-hidden="true"><use href="#i-play"/></svg><svg class="i pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="lbl">Play demo</span>
+            </button>
+          </div>
+          <figcaption>The live dashboard, updated every 6 hours: headline numbers, price changes over time, how much of each store is "on sale", and a price history for every product. <a class="link" href="assets/black-friday-demo.gif" target="_blank" rel="noopener">Open the GIF</a></figcaption>
+        </figure>
+
         <dl class="metrics">
           <div><dt>prices per snapshot</dt><dd>66M+</dd></div>
           <div><dt>online stores</dt><dd>46k+</dd></div>
@@ -607,6 +623,7 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding-top:22px;font:40
           <div><dt><span>03</span>Store</dt><dd>An incremental Parquet change-log in GitHub Releases compresses ~30M products per snapshot into price histories for each variant, rebuildable from the raw data.</dd></div>
           <div><dt><span>04</span>Publish</dt><dd>DuckDB checks each "was" price claim, and the results go to a static dashboard on GitHub Pages with a price history for each product.</dd></div>
         </dl>
+        <p class="prereg"><strong>Pre-registered on OSF.</strong> The study's hypotheses, measures and tests were fixed before Black Friday 2026. Every window, threshold and seed in the analysis defaults to its pre-registered value, and a hand-checked sample validates the measure.</p>
         <div class="case-foot">
           <ul class="chips" aria-label="Technologies"><li>Python</li><li>DuckDB</li><li>Parquet</li><li>GitHub Actions</li></ul>
           <div class="actions">
@@ -764,23 +781,25 @@ if (native) {
   document.querySelectorAll('main section[id]').forEach((s) => io.observe(s));
 }
 
-// --- TokenWise demo: autoplay the GIF in view unless reduced motion; pause/play control ---
-const demo = document.getElementById('tw-demo');
-const toggle = document.querySelector('.demo-toggle');
-if (demo && toggle) {
+// --- project demos: autoplay the animation in view unless reduced motion; pause/play control ---
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.demo-frame').forEach((frame) => {
+  const img = frame.querySelector('img[data-anim]');
+  const toggle = frame.querySelector('.demo-toggle');
+  if (!img || !toggle) return;
   const lbl = toggle.querySelector('.lbl');
   const set = (play) => {
-    demo.src = play ? demo.dataset.gif : demo.dataset.poster;
+    img.src = play ? img.dataset.anim : img.dataset.poster;
     toggle.toggleAttribute('data-playing', play);
     lbl.textContent = play ? 'Pause demo' : 'Play demo';
   };
   toggle.hidden = false;
   toggle.addEventListener('click', () => set(!toggle.hasAttribute('data-playing')));
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (!reduceMotion) {
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { set(true); io.disconnect(); } }, { rootMargin: '200px 0px' });
-    io.observe(demo);
+    io.observe(img);
   }
-}
+});
 
 document.getElementById('year').textContent = new Date().getFullYear();
 </script>
