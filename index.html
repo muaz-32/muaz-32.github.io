@@ -19,8 +19,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Muazul Islam, Software Engineer">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#edf1f5">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#13181f">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161616">
 <link rel="me" href="https://github.com/muaz-32">
 <link rel="me" href="https://www.linkedin.com/in/muazulislam/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23faf9f5'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='36' fill='%23b65332'%3EM%3C/text%3E%3C/svg%3E">
@@ -36,19 +36,19 @@
   &:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark}
   &:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
 
-  --bg:light-dark(#edf1f5,#13181f);
-  --panel:light-dark(#ffffff,#1a2029);
-  --panel-2:light-dark(#e2e8ef,#222a35);
-  --line:light-dark(#d7dee7,#2c3440);
-  --line-2:light-dark(#c3ccd7,#3b4553);
-  --ink:light-dark(#0f1b2d,#f1f4f8);
-  --text:light-dark(#26313f,#d3d9e1);
-  --muted:light-dark(#525f70,#9ba6b4);
-  --faint:light-dark(#76828f,#848f9d);
-  --accent:light-dark(#1d5fa8,#7fb0ea);
-  --accent-soft:light-dark(#1d5fa812,#7fb0ea1c);
-  --on-ink:light-dark(#edf1f5,#13181f);
-  --danger:light-dark(#b4413a,#e8857e);
+  --bg:light-dark(#ffffff,#161616);
+  --panel:light-dark(#f6f6f5,#1e1e1e);
+  --panel-2:light-dark(#efefed,#262626);
+  --line:light-dark(#e6e6e3,#2e2e2e);
+  --line-2:light-dark(#d3d3cf,#3d3d3d);
+  --ink:light-dark(#111111,#f4f4f3);
+  --text:light-dark(#2b2b2b,#d6d6d4);
+  --muted:light-dark(#5c5c5c,#a3a3a0);
+  --faint:light-dark(#8a8a8a,#8a8a87);
+  --accent:light-dark(#c2410c,#f0894a);
+  --accent-soft:light-dark(#c2410c10,#f0894a1c);
+  --on-ink:light-dark(#ffffff,#161616);
+  --danger:light-dark(#b42318,#f0857a);
 
   --serif:"Source Serif 4",ui-serif,Georgia,Cambria,"Times New Roman",serif;
   --sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -192,8 +192,8 @@ main{padding:36px 0 64px;min-width:0}
 .demo-bar span:not(.demo-url){width:10px;height:10px;border-radius:50%;background:var(--line-2)}
 .demo-url{margin-left:12px;font:400 12px/1 var(--sans);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .demo-frame img{width:100%;height:auto;aspect-ratio:1000/703;object-fit:cover;background:#fff}
-.demo-toggle{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px 0 11px;border-radius:999px;border:0;background:color-mix(in srgb,#0f1b2d 78%,transparent);color:#f1f4f8;font:500 13px/1 var(--sans);cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.demo-toggle:hover{background:#0f1b2d}
+.demo-toggle{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px 0 11px;border-radius:999px;border:0;background:color-mix(in srgb,#111111 78%,transparent);color:#ffffff;font:500 13px/1 var(--sans);cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.demo-toggle:hover{background:#111111}
 .demo-toggle svg{width:14px;height:14px}
 .demo-toggle:not([data-playing]) .pause,.demo-toggle[data-playing] .play{display:none}
 @media (max-width:520px){.demo-toggle{width:32px;height:32px;padding:0;justify-content:center;right:8px;bottom:8px}.demo-toggle .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
