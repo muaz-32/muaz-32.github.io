@@ -211,7 +211,7 @@ main{padding:36px 0 64px;min-width:0}
 .flow b::before{content:counter(f);font:500 11px/1 var(--sans);color:var(--accent);font-variant-numeric:tabular-nums}
 .flow span{display:block;margin-top:4px;font:400 13px/1.4 var(--sans);color:var(--muted)}
 @media (max-width:760px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
-:is(#tokenwise,#hirelens) .lessons-title{margin-top:36px}
+:is(#tokenwise,#hirelens,#lift) .lessons-title{margin-top:36px}
 .hint b{font-weight:500;color:var(--ink)}
 .bars{margin-top:16px;display:grid;gap:12px}
 .bar-row{display:grid;grid-template-columns:210px minmax(0,1fr) 44px;gap:16px;align-items:center;font:400 15px/1.3 var(--sans);color:var(--text)}
@@ -387,6 +387,7 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding-top:22px;font:40
         <li><a href="#experience">Experience</a></li>
         <li><a href="#tokenwise">TokenWise · LLM gateway</a></li>
         <li><a href="#hirelens">HireLens · LLM security</a></li>
+        <li><a href="#lift">Lift · A/B testing agent</a></li>
         <li><a href="#work">Selected work</a></li>
         <li><a href="#open-source">Open source</a></li>
         <li><a href="#skills">Skills &amp; education</a></li>
@@ -421,7 +422,7 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding-top:22px;font:40
       <div class="prose lead">
         <p>I'm a software engineer at <strong>Inument Solutions</strong>, working on the recommendation and retail-media platform of <a class="link" href="https://particularaudience.com" target="_blank" rel="noopener">Particular Audience</a>. The platform powers search, personalisation and sponsored placements on live retailer storefronts.</p>
         <p>It's a system with no quiet hours. Every shopper's page waits on it, retailers count on it for ad revenue, and brands pay for what it serves. So I care about the unglamorous parts: <strong>latency budgets, cache behaviour, correct data</strong>, and knowing quickly when production looks wrong.</p>
-        <p>Before this, I built the inventory platform for a hospital management system at BinduLogic. Outside work I build AI and data-heavy systems: <a class="link" href="#tokenwise">TokenWise</a>, a cost-aware LLM gateway with semantic caching and code RAG; <a class="link" href="#hirelens">HireLens</a>, a resume screener that catches prompt injection hidden in PDFs; and an <a class="link" href="#work">open audit of 66M+ Black Friday prices</a>. I also contribute to open source in Go and TypeScript. I graduated in Software Engineering from IUT with a 3.84 CGPA.</p>
+        <p>Before this, I built the inventory platform for a hospital management system at BinduLogic. Outside work I build AI and data-heavy systems: <a class="link" href="#tokenwise">TokenWise</a>, a cost-aware LLM gateway with semantic caching and code RAG; <a class="link" href="#hirelens">HireLens</a>, a resume screener that catches prompt injection hidden in PDFs; <a class="link" href="#lift">Lift</a>, an AI agent that runs A/B tests with correct statistics; and an <a class="link" href="#work">open audit of 66M+ Black Friday prices</a>. I also contribute to open source in Go and TypeScript. I graduated in Software Engineering from IUT with a 3.84 CGPA.</p>
       </div>
       <div class="highlights reveal" role="list">
         <div class="hl" role="listitem"><b>20M</b><span>requests a day on the recommender I work on</span></div>
@@ -663,6 +664,73 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding-top:22px;font:40
         <dd>Python, FastAPI, PyMuPDF (span-level colour, size and position), Pydantic with strict JSON-schema output and retries, fastembed bge-small (ONNX), Groq → Gemini → offline fallback over httpx, Postgres (Neon) and SQLite via plain SQL, background worker threads, Docker, Render, GitHub Actions (86 tests + evals)</dd>
         <dt>Limits</dt>
         <dd>The dataset is small and synthetic, and novel phrasing can evade the detector. Text inside images isn't checked, and scanned PDFs aren't supported (no OCR). It's a screening aid, not a hiring decision.</dd>
+      </dl>
+    </section>
+
+    <!-- LIFT -->
+    <section class="sec" id="lift" tabindex="-1" aria-labelledby="h-lift">
+      <div class="sec-head">
+        <p class="kicker">Featured project · AI agents</p>
+        <h2 id="h-lift">Lift: an A/B testing agent that can't fudge the math.</h2>
+      </div>
+      <div class="prose">
+        <p>Language models are bad at statistics. Ask one about an A/B test and it will call a winner from noise, stop a test the moment it looks good, or celebrate more orders while revenue falls. <strong>Lift splits the job: the model plans, code calculates.</strong> The AI decides which funnel step to investigate and which idea to test next. A tested statistics engine computes every sample size, p-value and verdict, and rules in code decide what may launch, stop or ship.</p>
+        <p>Every week Lift checks each step of an online store's checkout funnel, finds what broke, runs A/B tests on the most promising ideas and ships a change only when it really won. It's graded on simulated stores with a hidden truth (planted bugs and true effects that never enter the data), so every decision it makes can be checked.</p>
+      </div>
+
+      <figure class="demo reveal">
+        <div class="demo-frame">
+          <div class="demo-bar" aria-hidden="true"><span></span><span></span><span></span><span class="demo-url">lift-experimentation-agent.onrender.com</span></div>
+          <img src="assets/lift-poster.webp" data-anim="assets/lift-demo.gif" data-poster="assets/lift-poster.webp" width="880" height="550" loading="lazy" decoding="async" alt="Lift website tour: the home page, one week of Lift's decisions from its simulated season (a false alarm, a real Safari payment bug reported and fixed, a winner shipped), its benchmark scores, and the season chart with its hover tooltip, in light and dark mode.">
+          <button class="demo-toggle" type="button" hidden>
+            <svg class="i play" aria-hidden="true"><use href="#i-play"/></svg><svg class="i pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="lbl">Play demo</span>
+          </button>
+        </div>
+        <figcaption>The site is built from Lift's real runs. It shows one week of its decisions, from a false alarm to a real Safari payment bug reported and fixed and a winner shipped. Then come its benchmark scores and the 10-week season chart, in light and dark mode. <a class="link" href="assets/lift-demo.gif" target="_blank" rel="noopener">Open the GIF</a></figcaption>
+      </figure>
+
+      <div class="actions tw-actions">
+        <a class="btn btn-primary" href="https://lift-experimentation-agent.onrender.com" target="_blank" rel="noopener">Visit the site<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn" href="https://lift-experimentation-agent.onrender.com/season/" target="_blank" rel="noopener">See the season</a>
+        <a class="btn" href="https://github.com/muaz-32/lift-experimentation-agent" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>Code &amp; benchmark</a>
+        <span class="hint">Lift is a Python CLI that runs locally on a free Groq key. The site is static and generated from its run logs.</span>
+      </div>
+
+      <p class="lessons-title">LiftBench: same model, same 12 stores, planted problems found</p>
+      <div class="bars reveal" role="list">
+        <div class="bar-row good" role="listitem"><span class="bar-label">Lift agent (tools + stats engine)</span><span class="bar"><span style="--v:100%"></span></span><b>9/9</b></div>
+        <div class="bar-row" role="listitem"><span class="bar-label">Plain chat with a CSV export</span><span class="bar"><span style="--v:33.3%"></span></span><b>3/9</b></div>
+      </div>
+
+      <dl class="metrics tw-metrics reveal">
+        <div><dt>experiment verdicts right (plain chat: 10/16)</dt><dd>16/16</dd></div>
+        <div><dt>false alarm across 12 stores (plain chat: 8)</dt><dd>1</dd></div>
+        <div><dt>stores with a perfect report (plain chat: 0/12)</dt><dd>7/12</dd></div>
+        <div><dt>of the best possible revenue after 5 season weeks (no-AI checklist: 45%)</dt><dd>53%</dd></div>
+      </dl>
+      <p class="caveat">Read with care: every store is simulated, which is what makes grading possible. The agent uses about 7× the tokens of plain chat (48k vs 7k per store). Its 10-week season is still being played on Groq's free tier, so 53% covers the first 5 weeks only. Over the full season, a no-AI checklist using the same stats engine reaches 50%.</p>
+
+      <p class="lessons-title">Every verdict runs the same checks, in order</p>
+      <ol class="flow reveal">
+        <li><b>Broken split?</b><span>a 50/50 test that didn't get 50/50 traffic can't be trusted</span></li>
+        <li><b>Too early?</b><span>nothing is decided before the planned sample size</span></li>
+        <li><b>Guardrails</b><span>more orders but less revenue per visitor fails</span></li>
+        <li><b>Only then</b><span>winner, loser or no effect</span></li>
+      </ol>
+
+      <p class="lessons-title">Engineering stories</p>
+      <ol class="lessons reveal">
+        <li><p><strong>The first benchmark measured the free tier, not the analysts.</strong> Groq's free tier caps a whole request, prompt plus reply budget, at 8,000 tokens. With an 8,192-token reply budget, 4 of 12 chat runs and 3 of 7 agent runs failed at 8,042–8,362 tokens. The reply budget is now 4,096, the agent trims old tool output harder, and the report has a "ran out of room" column so this can't hide again.</p></li>
+        <li><p><strong>One week went from 90k tokens to 20k.</strong> The agent used 26 steps in its first real week. Old tool output was trimmed to fit the cap, so it kept re-listing the backlog, and it checked each funnel step separately. Now a briefing carries the status and backlog, <code>health_check</code> scans every step in one call, and <code>propose_test</code> plans and asks in one. The same week took 7 steps.</p></li>
+        <li><p><strong>A duplicate isn't a false alarm.</strong> On its first run Lift found the planted bug exactly (mobile Safari payments, from day 10), then also reported it for "all mobile" and "all Safari". The grader now separates duplicates from invented problems, and the prompt asks for each root cause once. Duplicates are still its main weakness.</p></li>
+        <li><p><strong>The statistics are proven by simulation.</strong> Tests check that a test sized for 10% → 12% detects the effect 80% of the time, confidence intervals cover the truth 95% of the time, and A/A tests give 5% false winners. They also show why the rules exist: peeking daily gives far more false winners, and fishing through 20 segments finds a fake one more than half the time, about 5% after Benjamini-Hochberg correction.</p></li>
+      </ol>
+
+      <dl class="stackline reveal">
+        <dt>Built with</dt>
+        <dd>Python, NumPy, SciPy, pandas, DuckDB with validated, parameterised filters, a provider-neutral LLM layer (Groq · Gemini · OpenRouter · Ollama · Anthropic), a traffic simulator with planted problems, exact expected-revenue scoring, a static site generated from the run logs and deployed on Render, 102 tests</dd>
+        <dt>Limits</dt>
+        <dd>Every result so far is on simulated stores, and loading real store data is next on the roadmap. The season is half played. The agent costs about 7× the tokens of plain chat and sometimes reports one bug twice for a broader segment.</dd>
       </dl>
     </section>
 
