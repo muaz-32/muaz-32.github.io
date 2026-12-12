@@ -183,7 +183,7 @@ main{padding:36px 0 64px;min-width:0}
 .lessons strong{color:var(--ink);font-weight:600}
 .lessons-title{font:500 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:40px}
 
-/* featured project: tokenwise */
+/* featured products */
 .prose code,.lessons code{font:400 .84em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:1px 6px;border-radius:5px;background:var(--panel-2);color:var(--ink)}
 .demo{margin:32px 0 0}
 .demo-frame{position:relative;border:1px solid var(--line-2);border-radius:14px;overflow:hidden;background:var(--panel);box-shadow:0 1px 2px #0000000a,0 12px 32px -12px #0000001f}
@@ -538,7 +538,7 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding-top:22px;font:40
     <!-- TOKENWISE -->
     <section class="sec" id="tokenwise" tabindex="-1" aria-labelledby="h-tw">
       <div class="sec-head">
-        <p class="kicker">Featured project</p>
+        <p class="kicker">Featured product</p>
         <h2 id="h-tw">TokenWise: a cost-aware LLM gateway with code RAG.</h2>
       </div>
       <div class="prose">
@@ -602,7 +602,7 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding-top:22px;font:40
     <!-- HIRELENS -->
     <section class="sec" id="hirelens" tabindex="-1" aria-labelledby="h-hl">
       <div class="sec-head">
-        <p class="kicker">Featured project · LLM security</p>
+        <p class="kicker">Featured product · LLM security</p>
         <h2 id="h-hl">HireLens: a resume screener that can't be talked into a better score.</h2>
       </div>
       <div class="prose">
@@ -670,7 +670,7 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding-top:22px;font:40
     <!-- LIFT -->
     <section class="sec" id="lift" tabindex="-1" aria-labelledby="h-lift">
       <div class="sec-head">
-        <p class="kicker">Featured project · AI agents</p>
+        <p class="kicker">Featured product · AI agents</p>
         <h2 id="h-lift">Lift: an A/B testing agent that can't fudge the math.</h2>
       </div>
       <div class="prose">
@@ -778,35 +778,6 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding-top:22px;font:40
           </div>
         </div>
       </article>
-
-      <h3 class="subhead">More projects</h3>
-      <ul class="rows">
-        <li class="reveal"><a class="row" href="https://github.com/muaz-32/ExScheduler" target="_blank" rel="noopener">
-          <span class="row-title">ExScheduler<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-          <span class="row-meta">C# · ASP.NET · MiniZinc · Postgres</span>
-          <span class="row-desc">An exam-routine generator. I modelled the real constraints in MiniZinc and solved them with a CSP/ILP solver to maximise a utility function, then connected it to an ASP.NET API.</span>
-        </a></li>
-        <li class="reveal"><a class="row" href="https://github.com/muaz-32/Share" target="_blank" rel="noopener">
-          <span class="row-title">Share<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-          <span class="row-meta">React · Express · Prisma · Postgres</span>
-          <span class="row-desc">A blogging platform with posts, reactions, comments and following, with JWT authentication I wrote myself.</span>
-        </a></li>
-        <li class="reveal"><a class="row" href="https://github.com/muaz-32/SimpleNestJSBackend" target="_blank" rel="noopener">
-          <span class="row-title">NestJS REST backend<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-          <span class="row-meta">NestJS · Prisma · Jest · Supertest</span>
-          <span class="row-desc">A code-first API with Jest unit tests, Supertest end-to-end tests using Faker data, and Swagger docs.</span>
-        </a></li>
-        <li class="reveal"><a class="row" href="https://github.com/muaz-32/RESTdemo" target="_blank" rel="noopener">
-          <span class="row-title">RESTdemo<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-          <span class="row-meta">Java · Spring · Docker</span>
-          <span class="row-desc">A Spring REST API in an optimised Docker image, with build and container steps automated.</span>
-        </a></li>
-        <li class="reveal"><a class="row" href="https://github.com/muaz-32/ExpressBlog" target="_blank" rel="noopener">
-          <span class="row-title">ExpressBlog<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-          <span class="row-meta">Node · Express · MongoDB</span>
-          <span class="row-desc">A REST API for blogs with image uploads and voting, using MongoDB through Mongoose.</span>
-        </a></li>
-      </ul>
     </section>
 
     <!-- OPEN SOURCE -->
@@ -927,7 +898,7 @@ if (native) {
   document.querySelectorAll('main section[id]').forEach((s) => io.observe(s));
 }
 
-// --- project demos: autoplay the animation in view unless reduced motion; pause/play control ---
+// --- product demos: autoplay the animation in view unless reduced motion; pause/play control ---
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelectorAll('.demo-frame').forEach((frame) => {
   const img = frame.querySelector('img[data-anim]');
