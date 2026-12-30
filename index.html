@@ -82,8 +82,8 @@ svg.i{width:16px;height:16px;flex:none}
 
 /* ---------------- rail ---------------- */
 .rail{padding:44px 0 8px;display:flex;flex-direction:column}
-@media (min-width:1024px){.rail{position:sticky;top:0;height:100vh;height:100dvh;padding:76px 0 40px}}
-@media (min-width:1024px) and (max-height:760px){.rail{position:static;height:auto}}
+/* the 12px inline padding keeps the nav's highlight pill inside the scrollport */
+@media (min-width:1024px){.rail{position:sticky;top:0;align-self:start;height:100vh;height:100dvh;padding:76px 12px 32px;margin-inline:-12px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}.rail > *{flex:none}}
 .rail-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .icon-btn{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:color .15s,border-color .15s,background-color .15s}
 .icon-btn:hover{color:var(--ink);border-color:var(--line-2);background:var(--panel)}
@@ -120,7 +120,6 @@ time{font-variant-numeric:tabular-nums}
 }
 
 .rail-foot{margin-top:28px;display:grid;gap:16px}
-@media (min-width:1024px){.rail-foot{margin-top:auto;padding-top:28px}}
 .actions{display:flex;flex-wrap:wrap;gap:8px}
 .btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;font:500 14.5px/1 var(--sans);border:1px solid var(--line-2);background:var(--panel);color:var(--ink);cursor:pointer;transition:border-color .15s,background-color .15s,color .15s;white-space:nowrap}
 .btn:hover{border-color:var(--ink)}
@@ -134,6 +133,34 @@ time{font-variant-numeric:tabular-nums}
 .socials a{display:inline-flex;align-items:center;gap:7px;padding:6px 8px;border-radius:8px;font:400 14px/1 var(--sans);color:var(--muted);transition:color .15s}
 .socials a:hover{color:var(--ink)}
 .socials svg{width:17px;height:17px}
+
+/* laptops: tighten the rail so buttons and nav fit without scrolling */
+@media (min-width:1024px) and (max-height:950px){
+  .rail{padding-block:40px 20px}
+  #main{padding-top:40px}
+  .role-line{font-size:14px}
+  .pitch{margin-top:12px;font-size:18px;line-height:1.45;max-width:none}
+  .facts{margin-top:18px;gap:6px;font-size:13.5px}
+  .rail-foot{margin-top:20px;gap:10px}
+  .rail-nav{margin-top:20px}
+  .rail-nav a{padding-block:4px}
+}
+@media (min-width:1024px) and (max-height:760px){
+  .rail{padding-block:26px 14px}
+  #main{padding-top:26px}
+  h1{font-size:36px}
+  .role-line{margin-top:6px}
+  .pitch{margin-top:8px;font-size:16.5px;line-height:1.4}
+  .facts{margin-top:12px;gap:4px;font-size:13px}
+  .rail-foot{margin-top:14px;gap:6px}
+  .rail-foot .btn{height:36px}
+  .rail-nav{margin-top:12px}
+  .rail-nav a{padding-block:2px;font-size:14px}
+}
+@media (min-width:1024px) and (max-height:630px){
+  .facts li:nth-child(3){display:none}
+  .rail-nav a{padding-block:1px}
+}
 
 /* ---------------- main ---------------- */
 main{padding:36px 0 64px;min-width:0}
@@ -329,7 +356,7 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding-top:22px;font:40
   :root{color-scheme:light}
   body{font-size:12pt}
   .layout{display:block}
-  .rail{position:static;height:auto;padding:0}
+  .rail{position:static;height:auto;padding:0;margin:0;overflow:visible}
   .rail-nav,.theme-toggle,.actions,.skip,.facts li:nth-child(2){display:none}
   .sec{padding:20px 0;break-inside:avoid-page}
   .kicker{position:static}
@@ -380,21 +407,6 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding-top:22px;font:40
       <li><svg class="i" aria-hidden="true"><use href="#i-brief"/></svg><span>Previously Software Engineer at Inument Solutions</span></li>
     </ul>
 
-    <nav class="rail-nav" aria-label="Sections">
-      <ol>
-        <li><a href="#about">About</a></li>
-        <li><a href="#retail-media">Retail media at scale</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#tokenwise">TokenWise · LLM gateway</a></li>
-        <li><a href="#hirelens">HireLens · LLM security</a></li>
-        <li><a href="#lift">Lift · A/B testing agent</a></li>
-        <li><a href="#work">Selected work</a></li>
-        <li><a href="#open-source">Open source</a></li>
-        <li><a href="#skills">Skills &amp; education</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ol>
-    </nav>
-
     <div class="rail-foot">
       <div class="actions">
         <a class="btn btn-primary" href="assets/Muazul-Islam-Resume.pdf" download><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Résumé</a>
@@ -409,6 +421,21 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding-top:22px;font:40
         <a href="mailto:muazul.islam0@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email</a>
       </div>
     </div>
+
+    <nav class="rail-nav" aria-label="Sections">
+      <ol>
+        <li><a href="#about">About</a></li>
+        <li><a href="#retail-media">Retail media at scale</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#tokenwise">TokenWise · LLM gateway</a></li>
+        <li><a href="#hirelens">HireLens · LLM security</a></li>
+        <li><a href="#lift">Lift · A/B testing agent</a></li>
+        <li><a href="#work">Selected work</a></li>
+        <li><a href="#open-source">Open source</a></li>
+        <li><a href="#skills">Skills &amp; education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ol>
+    </nav>
   </header>
 
   <!-- =============== CONTENT =============== -->
